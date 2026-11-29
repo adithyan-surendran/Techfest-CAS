@@ -125,17 +125,6 @@ export const SCHEDULE_DATA: ScheduleItem[] = [
     icon: 'UserCheck'
   },
   {
-    id: 's2-guess-tech',
-    day: 2,
-    dayTitle: 'DAY 2 — JAN 08',
-    time: '10:00 AM – 12:00 PM',
-    title: 'Guess the Technology',
-    description: 'Decode visual clues, logos, and tech riddles to identify tools and technologies.',
-    venue: 'Classroom',
-    category: 'Competition',
-    icon: 'HelpCircle'
-  },
-  {
     id: 's2-quiz',
     day: 2,
     dayTitle: 'DAY 2 — JAN 08',
@@ -266,7 +255,7 @@ export const SCHEDULE_DATA: ScheduleItem[] = [
     id: 's2-closing',
     day: 2,
     dayTitle: 'DAY 2 — JAN 08',
-    time: '05:00 PM – 06:00 PM',
+    time: '04:00 PM – 06:00 PM',
     title: 'Closing Ceremony',
     description: 'Prize distribution, champion felicitations, vote of thanks, and formal festival conclusion.',
     venue: 'Main Stage',

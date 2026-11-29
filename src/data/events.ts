@@ -91,33 +91,6 @@ export const events: Event[] = [
     ]
   },
   {
-    id: 'guess-technology',
-    title: 'Guess the Technology',
-    category: 'Technical',
-    tagline: 'Decode the clues. Name the tech.',
-    description: 'Identify programming languages, software, frameworks, gadgets and emerging technologies through visual clues, hints and questions.',
-    date: 'Day 2 — Jan 08',
-    time: '10:00 AM – 12:00 PM',
-    teamSize: 'Individual / 2 Members',
-    icon: 'Search',
-    registrationUrl: 'https://forms.gle/uTT3CkMsFMK68Pve9',
-    venue: 'Classroom',
-    deadline: 'January 6, 2027 (Spot registration available on-campus)',
-    prizes: '₹1,000',
-    eligibility: 'Open to college students.',
-    contactPerson: 'Student Coordinator',
-    contactPhone: '+91 79073 81377',
-    registrationFee: '₹50 / Head',
-    slots: '20 Slots',
-    rules: [
-      'Participants must complete registration.',
-      'Questions may include images, clues and descriptions.',
-      'Answers must be submitted within the allotted time.',
-      'External assistance is prohibited.',
-      'Organizer decisions will be final.'
-    ]
-  },
-  {
     id: 'technical-quiz',
     title: 'Quiz',
     category: 'Technical',
