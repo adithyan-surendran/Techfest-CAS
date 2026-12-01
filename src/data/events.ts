@@ -285,8 +285,7 @@ export const events: Event[] = [
       'Follow the cyber safety code of conduct.'
     ]
   },
-  // Temporarily commented out: MERN Stack workshop (not in current 17-event list)
-  /*
+
   {
     id: 'workshop-mern-stack',
     title: 'Workshop: MERN Stack',
@@ -314,7 +313,7 @@ export const events: Event[] = [
       'Workshop materials and guided instructions will be provided.'
     ]
   },
-  */
+
   {
     id: 'workshop-ui-ux-designing',
     title: 'Workshop: UI/UX Designing',
