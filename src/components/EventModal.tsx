@@ -3,6 +3,8 @@ import { X, Calendar, Users, MapPin, Trophy, Phone, UserCheck, ExternalLink, Che
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { Event } from '../types';
+import { useSlotAvailability } from '../context/SlotAvailabilityContext';
+import { SlotBadge } from './SlotBadge';
 
 interface EventModalProps {
   event: Event | null;
@@ -10,6 +12,8 @@ interface EventModalProps {
 }
 
 export const EventModal: React.FC<EventModalProps> = ({ event, onClose }) => {
+  const { getEventSlot, isLoading, hasData, error } = useSlotAvailability();
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -26,6 +30,8 @@ export const EventModal: React.FC<EventModalProps> = ({ event, onClose }) => {
   }, [event, onClose]);
 
   if (!event) return null;
+
+  const slotInfo = getEventSlot(event.id);
 
   const handleRegisterClick = () => {
     try {
@@ -79,11 +85,13 @@ export const EventModal: React.FC<EventModalProps> = ({ event, onClose }) => {
               <span className="inline-block px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyber-cyan text-xs font-mono">
                 MISSION BRIEF // {event.category.toUpperCase()}
               </span>
-              {event.slots && (
-                <span className="inline-block px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/40 text-purple-300 text-xs font-mono font-bold">
-                  ⚡ {event.slots.toUpperCase()}
-                </span>
-              )}
+              <SlotBadge
+                slotInfo={slotInfo}
+                isLoading={isLoading}
+                hasData={hasData}
+                error={error}
+                compact
+              />
             </div>
             
             <h2 className="text-2xl sm:text-3xl font-cyber font-bold uppercase text-white glow-cyan">
@@ -98,7 +106,7 @@ export const EventModal: React.FC<EventModalProps> = ({ event, onClose }) => {
           </div>
 
           {/* Key Event Details Grid */}
-          <div className={`grid grid-cols-2 ${event.slots ? 'sm:grid-cols-3 md:grid-cols-5' : 'sm:grid-cols-4'} gap-3 mb-6`}>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 mb-6">
             <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-3">
               <div className="flex items-center gap-1.5 text-cyber-pink text-xs font-mono mb-1">
                 <Calendar className="w-3.5 h-3.5" />
@@ -126,17 +134,22 @@ export const EventModal: React.FC<EventModalProps> = ({ event, onClose }) => {
               <div className="text-amber-300 font-bold text-xs font-mono">{event.registrationFee || '₹50 / Head'}</div>
             </div>
 
-            {event.slots && (
-              <div className="bg-slate-900/70 border border-purple-500/40 rounded-xl p-3">
-                <div className="flex items-center gap-1.5 text-purple-400 text-xs font-mono mb-1">
-                  <Gauge className="w-3.5 h-3.5" />
-                  <span>SLOTS</span>
-                </div>
-                <div className="text-purple-300 font-bold text-xs font-mono">{event.slots}</div>
+            <div className="bg-slate-900/70 border border-purple-500/40 rounded-xl p-3">
+              <div className="flex items-center gap-1.5 text-purple-400 text-xs font-mono mb-1">
+                <Gauge className="w-3.5 h-3.5" />
+                <span>SLOTS</span>
               </div>
-            )}
+              <div className="text-xs font-mono">
+                <SlotBadge
+                  slotInfo={slotInfo}
+                  isLoading={isLoading}
+                  hasData={hasData}
+                  error={error}
+                />
+              </div>
+            </div>
 
-            <div className={`bg-slate-900/70 border border-slate-800 rounded-xl p-3 ${event.slots ? 'col-span-2 sm:col-span-1' : ''}`}>
+            <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-3 col-span-2 sm:col-span-1">
               <div className="flex items-center gap-1.5 text-cyber-cyan text-xs font-mono mb-1">
                 <MapPin className="w-3.5 h-3.5" />
                 <span>VENUE</span>

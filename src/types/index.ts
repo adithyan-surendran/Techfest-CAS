@@ -42,3 +42,25 @@ export interface ContactPerson {
   email?: string;
   avatarIcon?: string;
 }
+
+export type SlotAvailabilityStatus = 'available' | 'low' | 'full' | 'unlimited' | 'unknown';
+
+export interface EventSlotInfo {
+  eventId: string;
+  status: SlotAvailabilityStatus;
+  availableSlots: number | null;
+  totalSlots?: number | null;
+  registeredCount?: number | null;
+  label: string;
+}
+
+export interface SlotAvailabilityContextValue {
+  slotsByEventId: Record<string, EventSlotInfo>;
+  isLoading: boolean;
+  isRefreshing: boolean;
+  error: string | null;
+  lastUpdated: Date | null;
+  hasData: boolean;
+  refresh: () => Promise<void>;
+  getEventSlot: (eventId: string) => EventSlotInfo | undefined;
+}

@@ -13,6 +13,7 @@ import { CyberBackground } from './components/CyberBackground';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { ScrollToTop } from './components/ScrollToTop';
 import { LoadingScreen } from './components/LoadingScreen';
+import { SlotAvailabilityProvider } from './context/SlotAvailabilityContext';
 
 export const App: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -79,7 +80,8 @@ export const App: React.FC = () => {
   }, [isLoading]);
 
   return (
-    <div className="min-h-screen bg-[#030712] text-slate-100 font-sans relative selection:bg-cyber-cyan selection:text-black overflow-x-clip">
+    <SlotAvailabilityProvider>
+      <div className="min-h-screen bg-[#030712] text-slate-100 font-sans relative selection:bg-cyber-cyan selection:text-black overflow-x-clip">
       {/* INITIAL RETRO CYBER BOOT LOADING SCREEN */}
       <AnimatePresence>
         {isLoading && (
@@ -124,6 +126,7 @@ export const App: React.FC = () => {
         hidden={isViewAllOpen || isModalOpen}
       />
     </div>
+  </SlotAvailabilityProvider>
   );
 };
 

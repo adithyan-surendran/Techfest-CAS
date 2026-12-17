@@ -7,6 +7,8 @@ import {
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Event } from '../types';
+import { useSlotAvailability } from '../context/SlotAvailabilityContext';
+import { SlotBadge } from './SlotBadge';
 
 interface EventCardProps {
   event: Event;
@@ -19,6 +21,8 @@ const supportsHover = typeof window !== 'undefined' ? window.matchMedia('(hover:
 export const EventCard: React.FC<EventCardProps> = ({ event, index, onSelect }) => {
   const [mousePos, setMousePos] = React.useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = React.useState(false);
+  const { getEventSlot, isLoading, hasData, error } = useSlotAvailability();
+  const slotInfo = getEventSlot(event.id);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!supportsHover || !isHovered) return;
@@ -183,14 +187,17 @@ export const EventCard: React.FC<EventCardProps> = ({ event, index, onSelect }) 
             <span className="text-amber-300 font-semibold text-right">{event.registrationFee || '₹50 / Head'}</span>
           </div>
 
-          {event.slots && (
-            <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-slate-400">
-                <Gauge className="w-3.5 h-3.5 text-purple-400" /> Slots:
-              </span>
-              <span className="text-purple-300 font-semibold">{event.slots}</span>
-            </div>
-          )}
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5 text-slate-400 flex-shrink-0">
+              <Gauge className="w-3.5 h-3.5 text-purple-400" /> Slots:
+            </span>
+            <SlotBadge
+              slotInfo={slotInfo}
+              isLoading={isLoading}
+              hasData={hasData}
+              error={error}
+            />
+          </div>
 
           {event.venue && (
             <div className="flex items-center justify-between pt-1 border-t border-slate-800">

@@ -3,6 +3,7 @@ import { Calendar, Users, Sparkles, CheckCircle2, Trophy, Maximize2, X, External
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { FORMATTED_PRIZE_POOL } from '../data/events';
+import { SlotAvailabilityOverview } from './SlotAvailabilityOverview';
 
 export const Registration: React.FC = () => {
   const [qrModalOpen, setQrModalOpen] = useState(false);
@@ -275,6 +276,9 @@ export const Registration: React.FC = () => {
           </motion.div>
 
         </div>
+
+        {/* CATEGORY-WISE LIVE SLOT AVAILABILITY OVERVIEW */}
+        <SlotAvailabilityOverview />
 
       </div>
 
