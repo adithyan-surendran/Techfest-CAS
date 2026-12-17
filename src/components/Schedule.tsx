@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import {
   Clock, MapPin, Sparkles, UserCheck, Radio, Cpu, Wrench, Gamepad2,
   Flame, Code2, Bot, Trophy, Music, HelpCircle, Presentation, Award, Camera,
-  CalendarDays, Palette, Film, Compass, Rocket
+  CalendarDays, Palette, Film, Compass, Rocket, Video, Shield, GitBranch
 } from 'lucide-react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { SCHEDULE_DATA } from '../data/schedule';
@@ -24,9 +24,8 @@ export const Schedule: React.FC = () => {
   });
 
   const dayTabs = [
-    { day: 1, label: 'DAY 1', date: 'JAN 07', desc: 'Inauguration, Sessions & Workshops' },
-    // Temporarily disabled Pro Show (formerly: 'Competitions & Pro Show'):
-    { day: 2, label: 'DAY 2', date: 'JAN 08', desc: 'Competitions & Closing Ceremony' },
+    { day: 1, label: 'DAY 1', date: 'JAN 07', desc: 'Inauguration, Workshops & Creative Events' },
+    { day: 2, label: 'DAY 2', date: 'JAN 08', desc: 'Workshops, Competitions & Closing Ceremony' },
   ];
 
   const currentSchedule = SCHEDULE_DATA.filter((item) => item.day === activeDay);
@@ -53,15 +52,24 @@ export const Schedule: React.FC = () => {
       case 'Film': return <Film className={`${iconClass} text-amber-400`} />;
       case 'Compass': return <Compass className={`${iconClass} text-emerald-400`} />;
       case 'Rocket': return <Rocket className={`${iconClass} text-cyber-cyan`} />;
+      case 'Video': return <Video className={`${iconClass} text-cyber-pink`} />;
+      case 'Shield': return <Shield className={`${iconClass} text-cyber-cyan`} />;
+      case 'GitBranch': return <GitBranch className={`${iconClass} text-emerald-400`} />;
       default: return <Clock className={`${iconClass} text-cyber-cyan`} />;
     }
   };
 
   return (
     <section id="schedule" ref={containerRef} className="py-20 sm:py-28 relative overflow-hidden">
-      {/* Background Glows */}
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-purple-600/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-cyan-600/10 rounded-full blur-[140px] pointer-events-none" />
+      {/* Background Glows (radial gradients avoid Safari blur lag) */}
+      <div
+        className="absolute top-1/4 right-0 w-96 h-96 rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(147,51,234,0.12) 0%, transparent 70%)' }}
+      />
+      <div
+        className="absolute bottom-1/4 left-0 w-96 h-96 rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(8,145,178,0.12) 0%, transparent 70%)' }}
+      />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         

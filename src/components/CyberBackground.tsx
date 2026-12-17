@@ -14,13 +14,14 @@ export const CyberBackground: React.FC = () => {
       const ctx = canvas.getContext('2d', { alpha: true });
       if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
     let isVisible = !document.hidden;
 
-    // Detect mobile for particle scaling & optimization
-    const isMobile = window.innerWidth < 768;
-    // Cap devicePixelRatio to 2 max to prevent huge Retina memory allocations in WebKit
-    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+    // Detect mobile/tablet/touch (including iPadOS) for Safari/WebKit compositor smoothness
+    const isCoarsePointer = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+    const isLowPowerDevice = window.innerWidth < 1024 || isCoarsePointer;
+    // Use 1x DPR on touch/mobile so iOS Safari never allocates oversized Retina backing stores
+    const dpr = isLowPowerDevice ? 1 : Math.min(window.devicePixelRatio || 1, 2);
 
     let width = window.innerWidth;
     let height = window.innerHeight;
@@ -43,7 +44,7 @@ export const CyberBackground: React.FC = () => {
     let resizeTimer: ReturnType<typeof setTimeout>;
     const handleResize = () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(resizeCanvas, 150);
+      resizeTimer = setTimeout(resizeCanvas, 200);
     };
 
     window.addEventListener('resize', handleResize, { passive: true });
@@ -58,20 +59,27 @@ export const CyberBackground: React.FC = () => {
     };
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
-    // On iOS/mobile, pause canvas draws while scrolling so touch gestures get 100% frame rate
+    // On iOS/iPadOS/mobile, stop RAF completely while scrolling so Safari touch inertia stays at peak FPS
     let isScrolling = false;
     let scrollTimeout: ReturnType<typeof setTimeout>;
     const handleScroll = () => {
-      if (!isMobile) return;
-      isScrolling = true;
+      if (!isLowPowerDevice) return;
+      if (!isScrolling) {
+        isScrolling = true;
+        cancelAnimationFrame(animationFrameId);
+      }
       clearTimeout(scrollTimeout);
       scrollTimeout = setTimeout(() => {
         isScrolling = false;
-      }, 100);
+        if (isVisible) {
+          cancelAnimationFrame(animationFrameId);
+          animationFrameId = requestAnimationFrame(render);
+        }
+      }, 120);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
 
-    // Particle nodes: reduced on mobile for iOS Safari smoothness
+    // Particle nodes: reduced on mobile/tablet for iOS Safari smoothness
     interface Particle {
       x: number;
       y: number;
@@ -83,17 +91,17 @@ export const CyberBackground: React.FC = () => {
     }
 
     const colors = ['#00f0ff', '#ff007f', '#a855f7', '#38bdf8'];
-    const particleCount = isMobile
-      ? Math.min(Math.floor(width / 36), 22)
-      : Math.min(Math.floor(width / 22), 60);
+    const particleCount = isLowPowerDevice
+      ? Math.min(Math.floor(width / 38), 20)
+      : Math.min(Math.floor(width / 24), 52);
 
     const particles: Particle[] = [];
     for (let i = 0; i < particleCount; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * (isMobile ? 0.35 : 0.45),
-        vy: (Math.random() - 0.5) * (isMobile ? 0.35 : 0.45),
+        vx: (Math.random() - 0.5) * (isLowPowerDevice ? 0.35 : 0.45),
+        vy: (Math.random() - 0.5) * (isLowPowerDevice ? 0.35 : 0.45),
         radius: Math.random() * 1.6 + 0.8,
         color: colors[Math.floor(Math.random() * colors.length)],
         alpha: Math.random() * 0.4 + 0.25,
@@ -101,7 +109,7 @@ export const CyberBackground: React.FC = () => {
     }
 
     // Mouse pointer interaction - only enabled on desktop pointer devices
-    const supportsHover = window.matchMedia('(hover: hover)').matches;
+    const supportsHover = typeof window.matchMedia === 'function' && window.matchMedia('(hover: hover)').matches && !isCoarsePointer;
     let mouseX = -1000;
     let mouseY = -1000;
 
@@ -114,17 +122,20 @@ export const CyberBackground: React.FC = () => {
       window.addEventListener('mousemove', handleMouseMove, { passive: true });
     }
 
-    const maxDist = isMobile ? 100 : 130;
-    const maxMouseDist = 140;
+    const maxDist = isLowPowerDevice ? 95 : 130;
+    const maxDistSq = maxDist * maxDist;
+    const maxMouseDistSq = 140 * 140;
+    const minFrameInterval = isLowPowerDevice ? 33 : 0; // ~30fps on mobile/iOS, native on desktop
+    let lastDrawTime = 0;
 
-    const render = () => {
-      if (!isVisible) return;
+    const render = (now = 0) => {
+      if (!isVisible || (isLowPowerDevice && isScrolling)) return;
 
-      // On mobile devices, pause rendering during active scroll touches to leave 100% frame budget to the compositor
-      if (isMobile && isScrolling) {
+      if (minFrameInterval > 0 && now - lastDrawTime < minFrameInterval) {
         animationFrameId = requestAnimationFrame(render);
         return;
       }
+      lastDrawTime = now;
 
       ctx.clearRect(0, 0, width, height);
 
@@ -137,7 +148,7 @@ export const CyberBackground: React.FC = () => {
         if (p.y < 0 || p.y > height) p.vy *= -1;
       }
 
-      // 2. Batch render connected lines (1 single stroke call for entire frame)
+      // 2. Batch render connected lines (1 single stroke call, squared-distance check)
       ctx.beginPath();
       for (let i = 0; i < particles.length; i++) {
         const p1 = particles[i];
@@ -145,8 +156,7 @@ export const CyberBackground: React.FC = () => {
           const p2 = particles[j];
           const dx = p1.x - p2.x;
           const dy = p1.y - p2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < maxDist) {
+          if (dx * dx + dy * dy < maxDistSq) {
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
           }
@@ -164,8 +174,7 @@ export const CyberBackground: React.FC = () => {
           const p = particles[i];
           const mdx = p.x - mouseX;
           const mdy = p.y - mouseY;
-          const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
-          if (mDist < maxMouseDist) {
+          if (mdx * mdx + mdy * mdy < maxMouseDistSq) {
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(mouseX, mouseY);
           }
@@ -210,10 +219,19 @@ export const CyberBackground: React.FC = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden transform-gpu">
-      {/* Background Gradient Mesh Orbs: optimized blur on mobile to protect WebKit compositor */}
-      <div className="absolute -top-40 -left-40 w-80 sm:w-96 h-80 sm:h-96 bg-cyan-600/10 sm:bg-cyan-600/15 rounded-full blur-[60px] sm:blur-[120px] md:animate-pulse-slow" />
-      <div className="absolute top-1/3 -right-40 w-72 sm:w-[30rem] h-72 sm:h-[30rem] bg-pink-600/10 rounded-full blur-[60px] sm:blur-[120px] md:animate-pulse-slow" style={{ animationDelay: '2s' }} />
-      <div className="absolute -bottom-40 left-1/4 w-80 sm:w-[36rem] h-80 sm:h-[36rem] bg-purple-600/10 sm:bg-purple-600/15 rounded-full blur-[70px] sm:blur-[130px] md:animate-pulse-slow" style={{ animationDelay: '4s' }} />
+      {/* Background Gradient Mesh Orbs: radial gradients avoid expensive WebKit Gaussian blur passes */}
+      <div
+        className="absolute -top-40 -left-40 w-96 sm:w-[32rem] h-96 sm:h-[32rem] rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(8,145,178,0.16) 0%, transparent 70%)' }}
+      />
+      <div
+        className="absolute top-1/3 -right-40 w-80 sm:w-[34rem] h-80 sm:h-[34rem] rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(219,39,119,0.12) 0%, transparent 70%)' }}
+      />
+      <div
+        className="absolute -bottom-40 left-1/4 w-96 sm:w-[40rem] h-96 sm:h-[40rem] rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(147,51,234,0.14) 0%, transparent 70%)' }}
+      />
 
       {/* Subtle Digital Grid */}
       <div className="absolute inset-0 cyber-grid opacity-20 sm:opacity-25" />

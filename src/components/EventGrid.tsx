@@ -41,7 +41,7 @@ export const EventGrid: React.FC<EventGridProps> = ({
   const [canScrollRight, setCanScrollRight] = useState(true);
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  const categories: EventCategory[] = ['All', 'Technical', 'Workshop', 'Cultural', 'Gaming', 'Other'];
+  const categories: EventCategory[] = ['All', 'Technical', 'Workshop', 'Creative', 'Gaming', 'Other'];
 
   // Filtered list for the main sideways scroll carousel
   const carouselEvents = EVENTS_DATA.filter((event) => {
@@ -125,9 +125,15 @@ export const EventGrid: React.FC<EventGridProps> = ({
 
   return (
     <section id="events" className="py-20 sm:py-28 relative overflow-hidden">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-10 right-0 w-80 h-80 bg-purple-500/10 rounded-full blur-[120px] pointer-events-none" />
+      {/* Background ambient lighting (radial gradients avoid Safari blur lag) */}
+      <div
+        className="absolute top-1/2 left-0 w-96 h-96 rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.12) 0%, transparent 70%)' }}
+      />
+      <div
+        className="absolute bottom-10 right-0 w-96 h-96 rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(168,85,247,0.12) 0%, transparent 70%)' }}
+      />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -136,17 +142,17 @@ export const EventGrid: React.FC<EventGridProps> = ({
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.2 }}
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-500/30 text-cyber-cyan text-xs font-mono mb-4"
           >
             <Layers className="w-3.5 h-3.5 text-cyber-cyan animate-pulse" />
-            <span>FESTIVAL ARENA • ₹50 ENTRY PER HEAD</span>
+            <span>FESTIVAL ARENA • EVENTS ₹50 • WORKSHOPS ₹50/₹100</span>
           </motion.div>
 
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ delay: 0.05 }}
             className="text-3xl sm:text-5xl font-cyber font-black tracking-tight text-white uppercase mb-4"
           >
@@ -156,7 +162,7 @@ export const EventGrid: React.FC<EventGridProps> = ({
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ delay: 0.1 }}
             className="text-slate-400 text-sm sm:text-base font-sans"
           >
@@ -326,10 +332,10 @@ export const EventGrid: React.FC<EventGridProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex flex-col bg-[#020512]/98 backdrop-blur-2xl text-slate-100 overflow-y-auto"
+            className="fixed inset-0 z-50 flex flex-col bg-[#020512]/98 text-slate-100 overflow-y-auto overscroll-contain"
           >
             {/* STICKY TOP HUD BAR */}
-            <div className="sticky top-0 z-20 bg-[#030718]/95 border-b border-cyan-500/30 backdrop-blur-xl px-4 sm:px-8 py-3 sm:py-4 pt-[calc(0.75rem+env(safe-area-inset-top,0px))]">
+            <div className="sticky top-0 z-20 bg-[#030718]/95 border-b border-cyan-500/30 md:backdrop-blur-xl px-4 sm:px-8 py-3 sm:py-4 pt-[calc(0.75rem+env(safe-area-inset-top,0px))]">
               <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
                 
                 {/* TITLE & BADGE */}
@@ -347,7 +353,7 @@ export const EventGrid: React.FC<EventGridProps> = ({
                       </span>
                     </div>
                     <p className="text-[10px] sm:text-[11px] font-mono text-slate-400 truncate">
-                      ₹50 Entry Per Head on Competitions • CAS Vazhakkad
+                      Events ₹50/Head (Face Painting ₹50/Team) • Workshops ₹50 Students / ₹100 Others
                     </p>
                   </div>
                 </div>
@@ -451,7 +457,7 @@ export const EventGrid: React.FC<EventGridProps> = ({
             </div>
 
             {/* BOTTOM STICKY RETURN BAR */}
-            <div className="sticky bottom-0 z-20 bg-[#030718]/95 border-t border-cyan-500/20 backdrop-blur-md px-4 py-3 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs font-mono text-slate-400 max-w-7xl mx-auto w-full pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">
+            <div className="sticky bottom-0 z-20 bg-[#030718]/95 border-t border-cyan-500/20 md:backdrop-blur-md px-4 py-3 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs font-mono text-slate-400 max-w-7xl mx-auto w-full pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">
               <span className="text-[11px] sm:text-xs">
                 Showing {modalFilteredEvents.length} of {EVENTS_DATA.length} Events
               </span>

@@ -51,7 +51,7 @@ export const EventModal: React.FC<EventModalProps> = ({ event, onClose }) => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-black/80 backdrop-blur-md"
+          className="fixed inset-0 bg-black/85 md:backdrop-blur-md"
         />
 
         {/* Modal Window */}
@@ -102,9 +102,12 @@ export const EventModal: React.FC<EventModalProps> = ({ event, onClose }) => {
             <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-3">
               <div className="flex items-center gap-1.5 text-cyber-pink text-xs font-mono mb-1">
                 <Calendar className="w-3.5 h-3.5" />
-                <span>DATE</span>
+                <span>DATE & TIME</span>
               </div>
               <div className="text-white font-bold text-xs font-mono">{event.date}</div>
+              {event.time && (
+                <div className="text-cyan-300/90 text-[11px] font-mono mt-0.5">{event.time}</div>
+              )}
             </div>
 
             <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-3">

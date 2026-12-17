@@ -1,9 +1,9 @@
-export type EventCategory = 'All' | 'Technical' | 'Workshop' | 'Cultural' | 'Gaming' | 'Other';
+export type EventCategory = 'All' | 'Technical' | 'Workshop' | 'Creative' | 'Gaming' | 'Other';
 
 export interface Event {
   id: string;
   title: string;
-  category: 'Technical' | 'Workshop' | 'Cultural' | 'Gaming' | 'Other';
+  category: 'Technical' | 'Workshop' | 'Creative' | 'Gaming' | 'Other';
   tagline: string;
   description: string;
   date: string;

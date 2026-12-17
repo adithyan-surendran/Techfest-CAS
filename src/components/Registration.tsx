@@ -23,9 +23,15 @@ export const Registration: React.FC = () => {
 
   return (
     <section id="register" className="py-12 sm:py-16 relative overflow-hidden">
-      {/* Ambient background glows */}
-      <div className="absolute top-1/2 left-1/4 w-80 h-80 bg-pink-600/10 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-80 h-80 bg-cyan-600/10 rounded-full blur-[130px] pointer-events-none" />
+      {/* Ambient background glows (radial gradients avoid Safari blur lag) */}
+      <div
+        className="absolute top-1/2 left-1/4 w-96 h-96 rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(219,39,119,0.12) 0%, transparent 70%)' }}
+      />
+      <div
+        className="absolute bottom-10 right-10 w-96 h-96 rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(8,145,178,0.12) 0%, transparent 70%)' }}
+      />
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -56,7 +62,7 @@ export const Registration: React.FC = () => {
             viewport={{ once: true }}
             className="text-slate-400 text-xs sm:text-sm font-sans"
           >
-            Register individually or assemble your squad. Entry fee is ₹50 per head for each competition.
+            Register individually or assemble your squad. Events are ₹50 per head (Face Painting ₹50/team), and workshops are ₹50 for students & ₹100 for others.
           </motion.p>
         </div>
 
@@ -85,14 +91,14 @@ export const Registration: React.FC = () => {
               </h3>
 
               <p className="text-slate-300 text-xs leading-relaxed mb-3 font-sans">
-                Enter your challenges across Technical, Cultural, Gaming, and Other competitions.
+                Enter your challenges across Technical, Workshop, Creative, Gaming, and Other events.
               </p>
 
               {/* COMPACT EVENT SPECIFIC NOTICE */}
               <div className="mb-3 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center gap-2.5 text-left">
                 <AlertTriangle className="w-4 h-4 text-amber-400 flex-shrink-0" />
                 <span className="text-[11px] font-mono text-amber-200">
-                  <strong className="text-amber-400 font-bold uppercase">₹50 / Head per event:</strong> Separate form required for each competition (Pottery workshop: ₹600).
+                  <strong className="text-amber-400 font-bold uppercase">Fee Structure:</strong> ₹50/head for events (Face Painting ₹50/team) • Workshops: ₹50 (Students) / ₹100 (Others).
                 </span>
               </div>
 
@@ -120,7 +126,8 @@ export const Registration: React.FC = () => {
                     <Users className="w-3.5 h-3.5" />
                     <span>ENTRY FEE</span>
                   </div>
-                  <div className="text-white font-cyber font-bold text-xs">₹50 / Head</div>
+                  <div className="text-white font-cyber font-bold text-xs">₹50 / Head*</div>
+                  <div className="text-[9px] font-mono text-amber-300 mt-0.5 font-medium">Workshops ₹50/₹100 • FP ₹50/Team</div>
                 </div>
 
                 <div className="bg-slate-900/70 border border-slate-800 rounded-lg p-2.5">
@@ -245,7 +252,7 @@ export const Registration: React.FC = () => {
                 </div>
                 <div className="p-1">
                   <span className="text-emerald-400 font-bold block mb-0.5">03. PAY</span>
-                  <span className="text-slate-400">₹50 / head</span>
+                  <span className="text-slate-400">₹50 / ₹100</span>
                 </div>
               </div>
             </div>
@@ -280,7 +287,7 @@ export const Registration: React.FC = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setQrModalOpen(false)}
-              className="fixed inset-0 bg-black/85 backdrop-blur-md"
+              className="fixed inset-0 bg-black/85 md:backdrop-blur-md"
             />
 
             <motion.div

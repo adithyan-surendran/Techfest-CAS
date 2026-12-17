@@ -98,7 +98,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, hidden }) => {
           </a>
 
           {/* DESKTOP NAV LINKS */}
-          <nav className="hidden md:flex items-center gap-1 bg-slate-900/60 border border-slate-700/40 rounded-full px-3 py-1.5 backdrop-blur-md">
+          <nav className="hidden md:flex items-center gap-1 bg-slate-900/75 border border-slate-700/40 rounded-full px-3 py-1.5">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -157,7 +157,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, hidden }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden fixed inset-x-0 top-16 z-30 glass-panel bg-[#030712]/95 border-b border-cyan-500/20 px-6 py-6 shadow-2xl backdrop-blur-2xl"
+            className="md:hidden fixed inset-x-0 top-16 z-30 glass-panel bg-[#030712]/96 border-b border-cyan-500/20 px-6 py-6 shadow-2xl"
           >
             <div className="flex flex-col gap-3">
               {navLinks.map((link) => {

@@ -30,7 +30,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
     // Smooth cyber progress ticker
     const ticker = setInterval(() => {
       if (!mounted) return;
-      currentProgress = Math.min(100, currentProgress + 3);
+      currentProgress = Math.min(100, currentProgress + 5);
       setProgress(currentProgress);
 
       if (currentProgress >= 35 && currentProgress < 68) {
@@ -47,14 +47,14 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
         setIsFinishing(true);
         setTimeout(() => {
           if (mounted) onComplete();
-        }, 180);
+        }, 120);
       }
-    }, 28);
+    }, 24);
 
-    // Hard safety timeout: finishes smoothly within 1.3s max
+    // Hard safety timeout: finishes smoothly within 750ms max
     const safetyTimer = setTimeout(() => {
       if (mounted) finishImmediately();
-    }, 1300);
+    }, 750);
 
     return () => {
       mounted = false;
@@ -67,21 +67,30 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
     <motion.div
       initial={{ opacity: 1 }}
       animate={{ opacity: isFinishing ? 0 : 1 }}
-      exit={{ opacity: 0, scale: 0.98 }}
-      transition={{ duration: 0.2, ease: 'easeOut' }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.16, ease: 'easeOut' }}
       onClick={finishImmediately}
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-[#02040a] text-slate-100 select-none overflow-hidden p-4 sm:p-6 touch-none overscroll-contain ${
+      onTouchMove={finishImmediately}
+      onWheel={finishImmediately}
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-[#02040a] text-slate-100 select-none overflow-hidden p-4 sm:p-6 ${
         isFinishing ? 'pointer-events-none' : 'cursor-pointer'
       }`}
     >
-      {/* RICH ATMOSPHERIC BACKGROUND (ELIMINATES BLANK/EMPTY SPACE) */}
+      {/* RICH ATMOSPHERIC BACKGROUND (RADIAL GRADIENTS FOR ZERO WEBKIT BLUR COST) */}
       <div className="absolute inset-0 cyber-grid opacity-35 pointer-events-none" />
-      <div className="absolute inset-0 scanlines opacity-20 pointer-events-none" />
 
-      {/* Vibrant Atmospheric Neon Glow Orbs: mobile-optimized blur */}
-      <div className="absolute top-1/4 -left-20 w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] bg-cyan-500/10 sm:bg-cyan-500/15 rounded-full blur-[60px] sm:blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-20 w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] bg-pink-500/10 sm:bg-pink-500/15 rounded-full blur-[60px] sm:blur-[130px] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] bg-purple-600/10 rounded-full blur-[70px] sm:blur-[150px] pointer-events-none" />
+      <div
+        className="absolute top-1/4 -left-20 w-[380px] sm:w-[500px] h-[380px] sm:h-[500px] rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(0,240,255,0.14) 0%, transparent 70%)' }}
+      />
+      <div
+        className="absolute bottom-1/4 -right-20 w-[380px] sm:w-[500px] h-[380px] sm:h-[500px] rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(255,0,127,0.14) 0%, transparent 70%)' }}
+      />
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] sm:w-[600px] h-[420px] sm:h-[600px] rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(168,85,247,0.12) 0%, transparent 70%)' }}
+      />
 
       {/* SUBTLE CORNER ACCENTS FOR BALANCE */}
       <div className="absolute top-6 left-6 pointer-events-none font-mono text-[10px] text-cyan-500/40 tracking-widest hidden sm:flex items-center gap-2">
@@ -118,20 +127,18 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
           
           {/* HOLOGRAPHIC LOGO & CORE EMBLEM */}
           <div className="relative w-24 h-24 mb-5 flex items-center justify-center">
-            {/* Spinning Outer Ring */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
-              className="absolute inset-0 rounded-full border border-dashed border-cyan-400/50 shadow-[0_0_20px_rgba(0,240,255,0.25)]"
+            {/* Spinning Outer Ring (CSS-driven for Safari compositor smoothness) */}
+            <div
+              className="absolute inset-0 rounded-full border border-dashed border-cyan-400/50 shadow-[0_0_20px_rgba(0,240,255,0.25)] animate-spin"
+              style={{ animationDuration: '10s' }}
             />
             {/* Counter Ring */}
-            <motion.div
-              animate={{ rotate: -360 }}
-              transition={{ duration: 7, repeat: Infinity, ease: 'linear' }}
-              className="absolute inset-2 rounded-full border border-pink-500/40 border-t-pink-400"
+            <div
+              className="absolute inset-2 rounded-full border border-pink-500/40 border-t-pink-400 animate-spin"
+              style={{ animationDuration: '7s', animationDirection: 'reverse' }}
             />
             {/* Center Core */}
-            <div className="absolute inset-4 rounded-full bg-cyan-950/70 border border-cyan-400/60 backdrop-blur-md flex items-center justify-center shadow-[inset_0_0_15px_rgba(0,240,255,0.3)]">
+            <div className="absolute inset-4 rounded-full bg-cyan-950/85 border border-cyan-400/60 flex items-center justify-center shadow-[inset_0_0_15px_rgba(0,240,255,0.3)]">
               <Bot className="w-8 h-8 text-cyber-cyan animate-pulse drop-shadow-[0_0_12px_rgba(0,240,255,0.9)]" />
             </div>
           </div>

@@ -79,9 +79,9 @@ export const App: React.FC = () => {
   }, [isLoading]);
 
   return (
-    <div className="min-h-screen bg-[#030712] text-slate-100 font-sans relative selection:bg-cyber-cyan selection:text-black overflow-x-hidden">
+    <div className="min-h-screen bg-[#030712] text-slate-100 font-sans relative selection:bg-cyber-cyan selection:text-black overflow-x-clip">
       {/* INITIAL RETRO CYBER BOOT LOADING SCREEN */}
-      <AnimatePresence mode="wait">
+      <AnimatePresence>
         {isLoading && (
           <LoadingScreen onComplete={handleLoadingComplete} />
         )}

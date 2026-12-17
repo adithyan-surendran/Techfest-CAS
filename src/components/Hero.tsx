@@ -57,7 +57,20 @@ export const Hero: React.FC = () => {
     };
   }, []);
 
-  const isMobile = typeof window !== 'undefined' ? window.innerWidth < 768 : false;
+  const [disableScrollParallax, setDisableScrollParallax] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    const isTouch = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+    return window.innerWidth < 1024 || isTouch;
+  });
+
+  useEffect(() => {
+    const checkViewport = () => {
+      const isTouch = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+      setDisableScrollParallax(window.innerWidth < 1024 || isTouch);
+    };
+    window.addEventListener('resize', checkViewport, { passive: true });
+    return () => window.removeEventListener('resize', checkViewport);
+  }, []);
 
   const scrollToSection = (id: string) => {
     const el = document.querySelector(id);
@@ -72,7 +85,7 @@ export const Hero: React.FC = () => {
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
         
         {/* TOP HERO LAYER: BADGE, HEADLINE & TAGLINE (Fades gently on deeper scroll) */}
-        <motion.div style={isMobile ? undefined : { opacity: headOpacity, y: headY }} className="flex flex-col items-center w-full">
+        <motion.div style={disableScrollParallax ? undefined : { opacity: headOpacity, y: headY }} className="flex flex-col items-center w-full">
           {/* FLOATING STATUS BADGE */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -116,7 +129,7 @@ export const Hero: React.FC = () => {
         </motion.div>
 
         {/* MID HERO LAYER: DATE, VENUE & COUNTDOWN (Fades much later) */}
-        <motion.div style={isMobile ? undefined : { opacity: midOpacity, y: midY }} className="flex flex-col items-center w-full">
+        <motion.div style={disableScrollParallax ? undefined : { opacity: midOpacity, y: midY }} className="flex flex-col items-center w-full">
           {/* DATE & VENUE PILLS */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -177,7 +190,7 @@ export const Hero: React.FC = () => {
 
         {/* ACTION CTA BUTTONS LAYER */}
         <motion.div
-          style={isMobile ? undefined : { opacity: btnOpacity }}
+          style={disableScrollParallax ? undefined : { opacity: btnOpacity }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.36 }}

@@ -1,8 +1,9 @@
 import React from 'react';
 import {
-  Calendar, Users, ArrowUpRight, Trophy, Info, Coins, MapPin, Sparkles,
+  Calendar, Clock, Users, ArrowUpRight, Trophy, Info, Coins, MapPin, Sparkles,
   Crosshair, Swords, Cpu, Binary, Palette, Search, HelpCircle, Bug, Music,
-  Flame, Compass, Gauge, Mic, Film, PartyPopper, Rocket, Laptop
+  Flame, Compass, Gauge, Mic, Film, PartyPopper, Rocket, Laptop,
+  Camera, Video, Shield, GitBranch
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Event } from '../types';
@@ -45,6 +46,10 @@ export const EventCard: React.FC<EventCardProps> = ({ event, index, onSelect }) 
       case 'Film': return <Film className={`${cls} text-amber-400`} />;
       case 'PartyPopper': return <PartyPopper className={`${cls} text-cyber-pink`} />;
       case 'Rocket': return <Rocket className={`${cls} text-cyber-cyan`} />;
+      case 'Camera': return <Camera className={`${cls} text-emerald-400`} />;
+      case 'Video': return <Video className={`${cls} text-cyber-pink`} />;
+      case 'Shield': return <Shield className={`${cls} text-cyber-cyan`} />;
+      case 'GitBranch': return <GitBranch className={`${cls} text-emerald-400`} />;
       default: return <Sparkles className={`${cls} text-cyber-cyan`} />;
     }
   };
@@ -69,7 +74,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event, index, onSelect }) 
           glow: 'group-hover:border-emerald-400/60 group-hover:shadow-[0_0_25px_rgba(52,211,153,0.25)]',
           line: 'from-emerald-400 to-teal-500',
         };
-      case 'Cultural':
+      case 'Creative':
         return {
           badge: 'bg-purple-500/15 text-cyber-purple border-purple-500/40',
           glow: 'group-hover:border-purple-400/60 group-hover:shadow-[0_0_25px_rgba(168,85,247,0.25)]',
@@ -115,11 +120,11 @@ export const EventCard: React.FC<EventCardProps> = ({ event, index, onSelect }) 
 
       <div className="relative z-10">
         {/* Top Header: Icon & Badges */}
-        <div className="flex items-center justify-between mb-4">
-          <div className="w-10 h-10 rounded-xl bg-slate-900/80 border border-slate-700/60 flex items-center justify-center group-hover:scale-110 transition-transform">
+        <div className="flex items-start justify-between gap-2 mb-4">
+          <div className="w-10 h-10 rounded-xl bg-slate-900/80 border border-slate-700/60 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
             {getIcon(event.icon)}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-1.5">
             {event.prizes && (
               <span className="text-[10px] font-cyber font-bold tracking-tight px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.25)]">
                 🏆 {event.prizes}
@@ -155,6 +160,15 @@ export const EventCard: React.FC<EventCardProps> = ({ event, index, onSelect }) 
             <span className="text-white font-medium">{event.date}</span>
           </div>
 
+          {event.time && (
+            <div className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-1.5 text-slate-400 flex-shrink-0">
+                <Clock className="w-3.5 h-3.5 text-cyber-cyan" /> Time:
+              </span>
+              <span className="text-slate-200 font-medium text-right">{event.time}</span>
+            </div>
+          )}
+
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-slate-400">
               <Users className="w-3.5 h-3.5 text-emerald-400" /> Team:
@@ -162,11 +176,11 @@ export const EventCard: React.FC<EventCardProps> = ({ event, index, onSelect }) 
             <span className="text-white font-medium">{event.teamSize}</span>
           </div>
 
-          <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-slate-400">
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5 text-slate-400 flex-shrink-0">
               <Coins className="w-3.5 h-3.5 text-amber-400" /> Fee:
             </span>
-            <span className="text-amber-300 font-semibold">{event.registrationFee || '₹50 / Head'}</span>
+            <span className="text-amber-300 font-semibold text-right">{event.registrationFee || '₹50 / Head'}</span>
           </div>
 
           {event.slots && (

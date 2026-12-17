@@ -10,9 +10,15 @@ export const Contact: React.FC = () => {
 
   return (
     <section id="contact" className="py-20 sm:py-28 relative overflow-hidden">
-      {/* Background Glows */}
-      <div className="absolute top-1/3 left-0 w-80 h-80 bg-cyan-600/10 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-10 right-0 w-80 h-80 bg-pink-600/10 rounded-full blur-[130px] pointer-events-none" />
+      {/* Background Glows (radial gradients avoid Safari blur lag) */}
+      <div
+        className="absolute top-1/3 left-0 w-96 h-96 rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(8,145,178,0.12) 0%, transparent 70%)' }}
+      />
+      <div
+        className="absolute bottom-10 right-0 w-96 h-96 rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(219,39,119,0.12) 0%, transparent 70%)' }}
+      />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
